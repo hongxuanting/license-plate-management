@@ -1,0 +1,37 @@
+[ {
+  "id" : "328f3b76-9783-421d-917f-9b1b07afd857",
+  "plateNumber" : "甘GS8ST2",
+  "entryTime" : [ 2026, 6, 3, 11, 10, 4, 704000000 ],
+  "qrCodePath" : "data/qrcodes\\qrcode_328f3b76-9783-421d-917f-9b1b07afd857.png",
+  "status" : "ACTIVE"
+}, {
+  "id" : "bb977d6b-43d6-48d0-ad23-aace29a4eb6f",
+  "plateNumber" : "渝DT5H0P",
+  "entryTime" : [ 2026, 6, 3, 11, 10, 16, 962000000 ],
+  "qrCodePath" : "data/qrcodes\\qrcode_bb977d6b-43d6-48d0-ad23-aace29a4eb6f.png",
+  "status" : "ACTIVE"
+}, {
+  "id" : "f519bdd5-f3a5-4c35-81bc-81d26625c300",
+  "plateNumber" : "津EPQA33",
+  "entryTime" : [ 2026, 6, 3, 11, 25, 5, 640000000 ],
+  "qrCodePath" : "data/qrcodes\\qrcode_f519bdd5-f3a5-4c35-81bc-81d26625c300.png",
+  "status" : "ACTIVE"
+}, {
+  "id" : "71f029a1-f2c6-4475-9062-43d23a5edde2",
+  "plateNumber" : "黑TAMEL6",
+  "entryTime" : [ 2026, 6, 3, 11, 30, 35, 376000000 ],
+  "qrCodePath" : "data/qrcodes\\qrcode_71f029a1-f2c6-4475-9062-43d23a5edde2.png",
+  "status" : "ACTIVE"
+}, {
+  "id" : "09158b00-2ed0-40d4-a93e-f08c507ffb5e",
+  "plateNumber" : "川RK827T",
+  "entryTime" : [ 2026, 6, 3, 11, 30, 49, 823000000 ],
+  "qrCodePath" : "data/qrcodes\\qrcode_09158b00-2ed0-40d4-a93e-f08c507ffb5e.png",
+  "status" : "ACTIVE"
+}, {
+  "id" : "587b4609-8050-4478-8331-816aaa45107e",
+  "plateNumber" : "新YWYDRS",
+  "entryTime" : [ 2026, 6, 3, 11, 33, 7, 205000000 ],
+  "qrCodePath" : "data/qrcodes\\qrcode_587b4609-8050-4478-8331-816aaa45107e.png",
+  "status" : "ACTIVE"
+} ]

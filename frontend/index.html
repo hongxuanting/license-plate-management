@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>车辆管理助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fb;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: rgba(15, 23, 42, 0.08);
+            --primary: #2563eb;
+            --primary-2: #3b82f6;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(1200px 600px at 20% 0%, rgba(37, 99, 235, 0.12), transparent 55%),
+                        radial-gradient(1000px 500px at 90% 10%, rgba(59, 130, 246, 0.10), transparent 60%),
+                        var(--bg);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .glass-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            box-shadow: 12px 0 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 12px 15px;
+            border-radius: 12px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-2), var(--primary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .nav-links {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(37, 99, 235, 0.06);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: rgba(37, 99, 235, 0.10);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 16px;
+        }
+
+        .main-content {
+            margin-left: 220px;
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .header-left p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 280px;
+            padding: 10px 15px 10px 40px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: rgba(37, 99, 235, 0.45);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-2), var(--primary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(37, 99, 235, 0.30);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(15, 23, 42, 0.03);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.06);
+        }
+
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 1200px) {
+            .cards-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.10) 0%, transparent 70%);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-icon.blue { background: rgba(59, 130, 246, 0.12); color: #2563eb; }
+        .stat-icon.green { background: rgba(16, 185, 129, 0.12); color: #059669; }
+        .stat-icon.purple { background: rgba(139, 92, 246, 0.12); color: #7c3aed; }
+        .stat-icon.orange { background: rgba(249, 115, 22, 0.12); color: #ea580c; }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .stat-change.up { color: #059669; }
+        .stat-change.down { color: #dc2626; }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .content-full {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .content-full {
+                grid-column: span 1;
+            }
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: 16px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.05);
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(37, 99, 235, 0.45);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-input::placeholder {
+            color: rgba(100, 116, 139, 0.85);
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(15, 23, 42, 0.14);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background: rgba(15, 23, 42, 0.02);
+        }
+
+        .upload-area:hover {
+            border-color: rgba(37, 99, 235, 0.45);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .upload-area.dragover {
+            border-color: rgba(37, 99, 235, 0.55);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+
+        .upload-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(37, 99, 235, 0.18));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .upload-hint {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 10px;
+            margin-top: 16px;
+            object-fit: contain;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .result-box {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result-box.success {
+            background: rgba(16, 185, 129, 0.10);
+            border: 1px solid rgba(16, 185, 129, 0.18);
+            color: #047857;
+        }
+
+        .result-box.error {
+            background: rgba(239, 68, 68, 0.10);
+            border: 1px solid rgba(239, 68, 68, 0.18);
+            color: #b91c1c;
+        }
+
+        .result-box strong {
+            font-weight: 600;
+        }
+
+        .record-list {
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .record-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .record-list::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+            border-radius: 3px;
+        }
+
+        .record-list::-webkit-scrollbar-thumb {
+            background: rgba(15, 23, 42, 0.18);
+            border-radius: 3px;
+        }
+
+        .record-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.03);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .record-item:hover {
+            background: rgba(37, 99, 235, 0.06);
+        }
+
+        .record-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .record-info {
+            flex: 1;
+        }
+
+        .record-plate {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .record-time {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .record-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .record-status.active {
+            background: rgba(16, 185, 129, 0.12);
+            color: #047857;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(15, 23, 42, 0.14);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.03);
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        td {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        tr:hover {
+            background: rgba(37, 99, 235, 0.04);
+        }
+
+        .settings-section {
+            margin-bottom: 24px;
+        }
+
+        .settings-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-chart {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            height: 250px;
+            padding: 0 20px;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 60px;
+            background: linear-gradient(180deg, var(--primary-2), var(--primary));
+            border-radius: 8px 8px 0 0;
+            min-height: 10px;
+            transition: height 0.5s ease;
+        }
+
+        .bar-label {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .bar-value {
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-link {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar glass-container">
+        <div class="logo">
+            <div class="logo-icon">🚗</div>
+            <span class="logo-text">车辆管理</span>
+        </div>
+        <nav class="nav-links">
+            <div class="nav-link active" onclick="showPage('dashboard')">
+                <span class="nav-icon">📊</span>
+                <span>仪表盘</span>
+            </div>
+            <div class="nav-link" onclick="showPage('register')">
+                <span class="nav-icon">🚙</span>
+                <span>车辆登记</span>
+            </div>
+            <div class="nav-link" onclick="showPage('records')">
+                <span class="nav-icon">📋</span>
+                <span>入场记录</span>
+            </div>
+            <div class="nav-link" onclick="showPage('statistics')">
+                <span class="nav-icon">📈</span>
+                <span>统计分析</span>
+            </div>
+            <div class="nav-link" onclick="showPage('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span>系统设置</span>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div id="dashboard" class="page-content active">
+            <header class="header">
+                <div class="header-left">
+                    <h1>仪表盘</h1>
+                    <p>实时监控车辆入场情况</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="搜索车牌号..." onkeyup="searchRecords(this.value)">
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="loadRecords()">刷新</button>
+                        <button class="btn btn-primary">导出记录</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="cards-row">
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">今日入场</span>
+                        <div class="stat-icon blue">🚗</div>
+                    </div>
+                    <div class="stat-value" id="todayCount">0</div>
+                    <div class="stat-change up">+12% 较昨日</div>
+                </div>
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">本周入场</span>
+                        <div class="stat-icon green">📊</div>
+                    </div>
+                    <div class="stat-value" id="weekCount">0</div>
+                    <div class="stat-change up">+8% 较上周</div>
+                </div>
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">本月入场</span>
+                        <div class="stat-icon purple">📈</div>
+                    </div>
+                    <div class="stat-value" id="monthCount">0</div>
+                    <div class="stat-change up">+15% 较上月</div>
+                </div>
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">识别成功率</span>
+                        <div class="stat-icon orange">✅</div>
+                    </div>
+                    <div class="stat-value" id="successRate">0%</div>
+                    <div class="stat-change up">+3% 较上月</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card glass-container">
+                    <div class="card-header">
+                        <h2 class="card-title">车辆入场登记</h2>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('manual')">手动输入</button>
+                        <button class="tab-btn" onclick="showTab('image')">图片识别</button>
+                    </div>
+
+                    <div id="manual" class="tab-content active">
+                        <div class="form-group">
+                            <label class="form-label">车牌号 <span style="color: #64748b;">(可选，留空自动生成)</span></label>
+                            <input type="text" id="plateNumber" class="form-input" placeholder="例如：京A12345">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">接收邮箱 <span style="color: #64748b;">(可选)</span></label>
+                            <input type="email" id="email1" class="form-input" placeholder="example@email.com">
+                        </div>
+                        <button class="btn btn-primary" onclick="submitEntry()">登记入场</button>
+                    </div>
+
+                    <div id="image" class="tab-content">
+                        <div class="form-group">
+                            <label class="form-label">车辆照片</label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">📷</div>
+                                <div class="upload-text">点击或拖拽上传图片</div>
+                                <div class="upload-hint">支持 JPG、PNG 格式</div>
+                                <input type="file" id="imageFile" accept="image/*">
+                            </div>
+                            <img id="preview" class="preview-image" style="display: none;" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">接收邮箱 <span style="color: #64748b;">(可选)</span></label>
+                            <input type="email" id="email2" class="form-input" placeholder="example@email.com">
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="submitImageEntry()">识别并登记</button>
+                            <button class="btn btn-secondary" onclick="clearImage()">清除图片</button>
+                        </div>
+                    </div>
+
+                    <div id="resultBox" class="result-box"></div>
+                </div>
+
+                <div class="card glass-container">
+                    <div class="card-header">
+                        <h2 class="card-title">最近记录</h2>
+                    </div>
+                    <div id="recordsList" class="record-list">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="register" class="page-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>车辆登记</h1>
+                    <p>手动录入或识别车牌信息</p>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <div class="card glass-container">
+                    <div class="card-header">
+                        <h2 class="card-title">快速登记</h2>
+                    </div>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('manual')">手动输入</button>
+                        <button class="tab-btn" onclick="showTab('image')">图片识别</button>
+                    </div>
+
+                    <div id="manual" class="tab-content active">
+                        <div class="form-group">
+                            <label class="form-label">车牌号 <span style="color: #64748b;">(可选，留空自动生成)</span></label>
+                            <input type="text" id="plateNumber" class="form-input" placeholder="例如：京A12345">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">接收邮箱 <span style="color: #64748b;">(可选)</span></label>
+                            <input type="email" id="email1" class="form-input" placeholder="example@email.com">
+                        </div>
+                        <button class="btn btn-primary" onclick="submitEntry()">登记入场</button>
+                    </div>
+
+                    <div id="image" class="tab-content">
+                        <div class="form-group">
+                            <label class="form-label">车辆照片</label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">📷</div>
+                                <div class="upload-text">点击或拖拽上传图片</div>
+                                <div class="upload-hint">支持 JPG、PNG 格式</div>
+                                <input type="file" id="imageFile" accept="image/*">
+                            </div>
+                            <img id="preview" class="preview-image" style="display: none;" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">接收邮箱 <span style="color: #64748b;">(可选)</span></label>
+                            <input type="email" id="email2" class="form-input" placeholder="example@email.com">
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="submitImageEntry()">识别并登记</button>
+                            <button class="btn btn-secondary" onclick="clearImage()">清除图片</button>
+                        </div>
+                    </div>
+
+                    <div id="resultBox" class="result-box"></div>
+                </div>
+
+                <div class="card glass-container">
+                    <div class="card-header">
+                        <h2 class="card-title">登记须知</h2>
+                    </div>
+                    <div style="line-height: 1.8;">
+                        <p style="margin-bottom: 12px; color: var(--muted);">
+                            <strong style="color: var(--text);">• 车牌号格式：</strong><br>
+                            支持中国大陆车牌号格式，如：京A12345、粤B88888
+                        </p>
+                        <p style="margin-bottom: 12px; color: var(--muted);">
+                            <strong style="color: var(--text);">• 图片识别：</strong><br>
+                            上传清晰的车牌照片，系统将自动识别车牌号
+                        </p>
+                        <p style="margin-bottom: 12px; color: var(--muted);">
+                            <strong style="color: var(--text);">• 邮箱通知：</strong><br>
+                            填写邮箱将收到入场通知邮件，包含二维码附件
+                        </p>
+                        <p style="color: var(--muted);">
+                            <strong style="color: var(--text);">• 自动生成：</strong><br>
+                            不填车牌号时，系统将自动生成随机车牌号
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="records" class="page-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>入场记录</h1>
+                    <p>查看所有车辆入场历史</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="搜索车牌号..." onkeyup="searchRecords(this.value)">
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="loadRecords()">刷新</button>
+                        <button class="btn btn-primary">导出记录</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="card glass-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>车牌号</th>
+                            <th>入场时间</th>
+                            <th>状态</th>
+                            <th>二维码</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center;">
+                                <div class="loading">
+                                    <div class="spinner"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="statistics" class="page-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>统计分析</h1>
+                    <p>车辆入场数据统计</p>
+                </div>
+            </header>
+
+            <div class="cards-row">
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">总入场数</span>
+                        <div class="stat-icon blue">🚗</div>
+                    </div>
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-change up">累计数据</div>
+                </div>
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">今日入场</span>
+                        <div class="stat-icon green">📊</div>
+                    </div>
+                    <div class="stat-value" id="todayCount2">0</div>
+                    <div class="stat-change up">今日数据</div>
+                </div>
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">本周入场</span>
+                        <div class="stat-icon purple">📈</div>
+                    </div>
+                    <div class="stat-value" id="weekCount2">0</div>
+                    <div class="stat-change up">本周数据</div>
+                </div>
+                <div class="stat-card glass-container">
+                    <div class="stat-header">
+                        <span class="stat-label">活跃车辆</span>
+                        <div class="stat-icon orange">✅</div>
+                    </div>
+                    <div class="stat-value" id="activeCount">0</div>
+                    <div class="stat-change up">当前场内</div>
+                </div>
+            </div>
+
+            <div class="card glass-container">
+                <div class="card-header">
+                    <h2 class="card-title">每日入场趋势（近7天）</h2>
+                </div>
+                <div class="stats-chart">
+                    <div class="chart-bar" id="dailyChart">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings" class="page-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>系统设置</h1>
+                    <p>配置系统参数</p>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <div class="card glass-container">
+                    <div class="settings-section">
+                        <h3>邮件配置</h3>
+                        <div class="form-group">
+                            <label class="form-label">SMTP服务器</label>
+                            <input type="text" class="form-input" value="smtp.qq.com" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">SMTP端口</label>
+                            <input type="text" class="form-input" value="587" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">发送邮箱</label>
+                            <input type="email" class="form-input" placeholder="your-email@qq.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">授权码</label>
+                            <input type="password" class="form-input" placeholder="输入邮箱授权码">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>OCR配置</h3>
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <input type="text" class="form-input" placeholder="百度OCR API Key">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Secret Key</label>
+                            <input type="text" class="form-input" placeholder="百度OCR Secret Key">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass-container">
+                    <div class="settings-section">
+                        <h3>存储配置</h3>
+                        <div class="form-group">
+                            <label class="form-label">数据库类型</label>
+                            <select class="form-input">
+                                <option>H2 (开发环境)</option>
+                                <option>MySQL (生产环境)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">二维码存储路径</label>
+                            <input type="text" class="form-input" value="data/qrcodes" disabled>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>系统信息</h3>
+                        <div style="color: var(--muted); font-size: 13px; line-height: 1.8;">
+                            <p><strong style="color: var(--text);">版本：</strong>1.0.0</p>
+                            <p><strong style="color: var(--text);">框架：</strong>Spring Boot 2.7.18</p>
+                            <p><strong style="color: var(--text);">数据库：</strong>H2 (内存模式)</p>
+                            <p><strong style="color: var(--text);">运行状态：</strong><span style="color: #059669;">正常</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-primary">保存配置</button>
+                <button class="btn btn-secondary">重置默认</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

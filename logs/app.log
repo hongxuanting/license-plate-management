@@ -1,0 +1,1727 @@
+2026-06-11 00:06:45.254  WARN 41020 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=24m44s606ms600?s300ns).
+2026-06-11 00:32:48.020  WARN 41020 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m2s547ms264?s100ns).
+2026-06-11 00:32:57.770  INFO 6736 --- [main] o.example.VehicleManagementApplication   : Starting VehicleManagementApplication using Java 17.0.18 on HXT with PID 6736 (D:\code\javazonghe\target\classes started by test in D:\code\javazonghe)
+2026-06-11 00:32:57.773 DEBUG 6736 --- [main] o.example.VehicleManagementApplication   : Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-06-11 00:32:57.776  INFO 6736 --- [main] o.example.VehicleManagementApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-06-11 00:32:58.400  INFO 6736 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-11 00:32:58.456  INFO 6736 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 1 JPA repository interfaces.
+2026-06-11 00:32:59.116  INFO 6736 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+2026-06-11 00:32:59.134  INFO 6736 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 00:32:59.135  INFO 6736 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-06-11 00:32:59.510  INFO 6736 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 00:32:59.511  INFO 6736 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1668 ms
+2026-06-11 00:32:59.545  INFO 6736 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-11 00:32:59.776  INFO 6736 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-11 00:32:59.786  INFO 6736 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:vehicledb'
+2026-06-11 00:33:00.121  INFO 6736 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-11 00:33:00.228  INFO 6736 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-06-11 00:33:00.419  INFO 6736 --- [main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-06-11 00:33:00.527  INFO 6736 --- [main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-06-11 00:33:00.975 DEBUG 6736 --- [main] org.hibernate.SQL                        : 
+    
+    create table vehicle_records (
+       id varchar(36) not null,
+        entry_time timestamp not null,
+        plate_number varchar(20) not null,
+        qr_code_path varchar(500),
+        status varchar(20) not null,
+        primary key (id)
+    )
+2026-06-11 00:33:00.980  INFO 6736 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-06-11 00:33:00.987  INFO 6736 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-11 00:33:00.999  INFO 6736 --- [main] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR客户端初始化成功
+2026-06-11 00:33:01.365  WARN 6736 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-11 00:33:01.591  INFO 6736 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-06-11 00:33:01.935  INFO 6736 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+2026-06-11 00:33:01.944  INFO 6736 --- [main] o.example.VehicleManagementApplication   : Started VehicleManagementApplication in 4.607 seconds (JVM running for 5.039)
+2026-06-11 00:33:08.624  INFO 6736 --- [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-11 00:33:08.624  INFO 6736 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-11 00:33:08.626  INFO 6736 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-06-11 00:33:08.660  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:33:08.740 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:33:26.710  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 收到车辆入场请求
+2026-06-11 00:33:26.710  INFO 6736 --- [http-nio-8081-exec-3] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆入场请求
+2026-06-11 00:33:26.712  INFO 6736 --- [http-nio-8081-exec-3] o.e.service.impl.VehicleServiceImpl      : 使用用户输入的车牌号: 粤A67890
+2026-06-11 00:33:26.712  INFO 6736 --- [http-nio-8081-exec-3] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 粤A67890
+2026-06-11 00:33:26.798  INFO 6736 --- [http-nio-8081-exec-3] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_13112948-f517-4bf2-9304-d97d14c698e7.png
+2026-06-11 00:33:26.798  INFO 6736 --- [http-nio-8081-exec-3] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 粤A67890
+2026-06-11 00:33:26.816 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:33:26.834 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 00:33:26.838  INFO 6736 --- [http-nio-8081-exec-3] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: 13112948-f517-4bf2-9304-d97d14c698e7
+2026-06-11 00:33:26.838  INFO 6736 --- [http-nio-8081-exec-3] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 粤A67890
+2026-06-11 00:33:44.062 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:33:44.062 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:34:54.032  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:34:54.032 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:34:54.038  INFO 6736 --- [http-nio-8081-exec-2] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:34:54.040 DEBUG 6736 --- [http-nio-8081-exec-2] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:34:56.627  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:34:56.629 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:34:56.634  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:34:56.635 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:03.854  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 00:35:03.855  INFO 6736 --- [http-nio-8081-exec-5] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 00:35:03.855  INFO 6736 --- [http-nio-8081-exec-5] o.e.service.impl.VehicleServiceImpl      : 图片文件名: a.jpg, 大小: 86675 bytes
+2026-06-11 00:35:03.868  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 86675 bytes
+2026-06-11 00:35:03.868  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 00:35:03.868  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 86675 bytes
+2026-06-11 00:35:03.868  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 00:35:04.619  INFO 6736 --- [http-nio-8081-exec-5] com.baidu.aip.client.BaseClient          : get access_token success. current state: STATE_AIP_AUTH_OK
+2026-06-11 00:35:05.253  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 00:35:05.253  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064748193724765330
+}
+2026-06-11 00:35:05.253  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 00:35:05.256  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064748193724765330
+}
+2026-06-11 00:35:05.256  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 粤A88888
+2026-06-11 00:35:05.256  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 浙X9XFU5
+2026-06-11 00:35:05.256  INFO 6736 --- [http-nio-8081-exec-5] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 粤A88888
+2026-06-11 00:35:05.256  INFO 6736 --- [http-nio-8081-exec-5] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 粤A88888
+2026-06-11 00:35:05.265  INFO 6736 --- [http-nio-8081-exec-5] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_898fb1d2-0f09-4860-8c26-f954f1b32a4d.png
+2026-06-11 00:35:05.265  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 粤A88888
+2026-06-11 00:35:05.266 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:35:05.267 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 00:35:05.268  INFO 6736 --- [http-nio-8081-exec-5] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: 898fb1d2-0f09-4860-8c26-f954f1b32a4d
+2026-06-11 00:35:05.268  INFO 6736 --- [http-nio-8081-exec-5] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 粤A88888
+2026-06-11 00:35:05.275  INFO 6736 --- [http-nio-8081-exec-6] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:05.275 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:05.282  INFO 6736 --- [http-nio-8081-exec-7] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:05.283 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:13.006  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 00:35:13.006  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 00:35:13.007  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 图片文件名: b.png, 大小: 802601 bytes
+2026-06-11 00:35:13.026  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 802601 bytes
+2026-06-11 00:35:13.027  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 00:35:13.027  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 802601 bytes
+2026-06-11 00:35:13.027  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 00:35:13.736  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 00:35:13.736  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "陕K9R999",
+    "vertexes_location": [
+      {
+        "x": 428,
+        "y": 524
+      },
+      {
+        "x": 559,
+        "y": 518
+      },
+      {
+        "x": 560,
+        "y": 560
+      },
+      {
+        "x": 430,
+        "y": 567
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.99999547,
+      0.9999997616,
+      0.9999997616,
+      0.9999985695,
+      0.9999995232,
+      0.9999995232,
+      0.9999995232
+    ]
+  },
+  "log_id": 2064748228392336864
+}
+2026-06-11 00:35:13.737  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 00:35:13.737  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "陕K9R999",
+    "vertexes_location": [
+      {
+        "x": 428,
+        "y": 524
+      },
+      {
+        "x": 559,
+        "y": 518
+      },
+      {
+        "x": 560,
+        "y": 560
+      },
+      {
+        "x": 430,
+        "y": 567
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.99999547,
+      0.9999997616,
+      0.9999997616,
+      0.9999985695,
+      0.9999995232,
+      0.9999995232,
+      0.9999995232
+    ]
+  },
+  "log_id": 2064748228392336864
+}
+2026-06-11 00:35:13.737  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 陕K9R999
+2026-06-11 00:35:13.737  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 晋SFE2GR
+2026-06-11 00:35:13.737  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 陕K9R999
+2026-06-11 00:35:13.737  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 陕K9R999
+2026-06-11 00:35:13.745  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_d718b524-b0e2-4538-9936-5e17a6a84f31.png
+2026-06-11 00:35:13.745  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 陕K9R999
+2026-06-11 00:35:13.745 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:35:13.746 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 00:35:13.747  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: d718b524-b0e2-4538-9936-5e17a6a84f31
+2026-06-11 00:35:13.747  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 陕K9R999
+2026-06-11 00:35:13.752  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:13.753 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:13.756  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:13.756 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:16.905  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:16.906 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:25.997 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:35:36.891  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:36.892 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:36.899  INFO 6736 --- [http-nio-8081-exec-6] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:36.900 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:45.814  INFO 6736 --- [http-nio-8081-exec-7] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 00:35:45.814  INFO 6736 --- [http-nio-8081-exec-7] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 00:35:45.814  INFO 6736 --- [http-nio-8081-exec-7] o.e.service.impl.VehicleServiceImpl      : 图片文件名: a.jpg, 大小: 86675 bytes
+2026-06-11 00:35:45.830  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 86675 bytes
+2026-06-11 00:35:45.830  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 00:35:45.830  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 86675 bytes
+2026-06-11 00:35:45.830  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 00:35:46.238  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 00:35:46.238  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064748365709957758
+}
+2026-06-11 00:35:46.239  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 00:35:46.239  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064748365709957758
+}
+2026-06-11 00:35:46.239  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 粤A88888
+2026-06-11 00:35:46.239  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 晋C5NLE2
+2026-06-11 00:35:46.239  INFO 6736 --- [http-nio-8081-exec-7] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 粤A88888
+2026-06-11 00:35:46.239  INFO 6736 --- [http-nio-8081-exec-7] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 粤A88888
+2026-06-11 00:35:46.246  INFO 6736 --- [http-nio-8081-exec-7] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_9a4612a2-c7c5-40d2-9984-50351d180955.png
+2026-06-11 00:35:46.246  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 粤A88888
+2026-06-11 00:35:46.246 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 00:35:46.248 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 00:35:46.249  INFO 6736 --- [http-nio-8081-exec-7] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: 9a4612a2-c7c5-40d2-9984-50351d180955
+2026-06-11 00:35:46.249  INFO 6736 --- [http-nio-8081-exec-7] o.example.service.impl.EmailServiceImpl  : 开始发送邮件通知，收件人: aa15975108823@qq.com, 车牌号: 粤A88888
+2026-06-11 00:35:47.643  INFO 6736 --- [http-nio-8081-exec-7] o.example.service.impl.EmailServiceImpl  : 邮件通知发送成功
+2026-06-11 00:35:47.643  INFO 6736 --- [http-nio-8081-exec-7] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 粤A88888
+2026-06-11 00:35:47.648  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:47.649 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:47.655  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:47.656 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:35:50.522  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 00:35:50.523 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 00:36:05.323 DEBUG 6736 --- [http-nio-8081-exec-2] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 08:34:42.492  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7h52m12s394ms655?s).
+2026-06-11 09:10:22.783  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m9s836ms946?s300ns).
+2026-06-11 09:15:21.341  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58s406ms135?s).
+2026-06-11 09:22:25.200  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m3s808ms450?s700ns).
+2026-06-11 12:25:13.091  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h2m17s886ms547?s400ns).
+2026-06-11 15:33:46.385  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h45m2s925ms151?s100ns).
+2026-06-11 15:41:12.185  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 15:41:12.214 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 15:41:12.272  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 15:41:12.273 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:38:38.140  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:38:38.185 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:38:38.280  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:38:38.281 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:39:22.442  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:39:22.443 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:52:54.654  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:52:54.654 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:52:54.662  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:52:54.663 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:52:56.060  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:52:56.060 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:52:56.897  INFO 6736 --- [http-nio-8081-exec-2] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:52:56.899 DEBUG 6736 --- [http-nio-8081-exec-2] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:52:58.317  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:52:58.318 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:52:58.322  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:52:58.323 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:53:17.207  INFO 6736 --- [http-nio-8081-exec-7] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:53:17.208 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:53:17.214  INFO 6736 --- [http-nio-8081-exec-6] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:53:17.215 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:53:25.663  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:53:25.664 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 16:53:25.670  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 16:53:25.671 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:06:59.683  INFO 4368 --- [main] o.example.VehicleManagementApplication   : Starting VehicleManagementApplication using Java 1.8.0_492 on HXT with PID 4368 (D:\code\javazonghe\target\classes started by test in D:\code\javazonghe)
+2026-06-11 17:06:59.685 DEBUG 4368 --- [main] o.example.VehicleManagementApplication   : Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-06-11 17:06:59.685  INFO 4368 --- [main] o.example.VehicleManagementApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-06-11 17:07:00.235  INFO 4368 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-11 17:07:00.280  INFO 4368 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 37 ms. Found 1 JPA repository interfaces.
+2026-06-11 17:07:00.979  INFO 4368 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+2026-06-11 17:07:00.987  INFO 4368 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 17:07:00.987  INFO 4368 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-06-11 17:07:01.073  INFO 4368 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 17:07:01.073  INFO 4368 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1344 ms
+2026-06-11 17:07:01.106  INFO 4368 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-11 17:07:01.418  INFO 4368 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-11 17:07:01.427  INFO 4368 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:vehicledb'
+2026-06-11 17:07:01.656  INFO 4368 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-11 17:07:01.727  INFO 4368 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-06-11 17:07:01.890  INFO 4368 --- [main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-06-11 17:07:02.004  INFO 4368 --- [main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-06-11 17:07:02.545 DEBUG 4368 --- [main] org.hibernate.SQL                        : 
+    
+    create table vehicle_records (
+       id varchar(36) not null,
+        entry_time timestamp not null,
+        plate_number varchar(20) not null,
+        qr_code_path varchar(500),
+        status varchar(20) not null,
+        primary key (id)
+    )
+2026-06-11 17:07:02.550  INFO 4368 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-06-11 17:07:02.559  INFO 4368 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-11 17:07:02.572  INFO 4368 --- [main] o.e.s.impl.PlateRecognitionServiceImpl   : 鐧惧害OCR瀹㈡埛绔垵濮嬪寲鎴愬姛
+2026-06-11 17:07:02.969  WARN 4368 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-11 17:07:03.115  INFO 4368 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-06-11 17:07:03.483  WARN 4368 --- [main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8081 is already in use
+2026-06-11 17:07:03.484  INFO 4368 --- [main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-11 17:07:03.486  INFO 4368 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-11 17:07:03.487  INFO 4368 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-11 17:07:03.491  INFO 4368 --- [main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-06-11 17:07:03.502  INFO 4368 --- [main] ConditionEvaluationReportLoggingListener : 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-06-11 17:07:03.526 ERROR 4368 --- [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8081 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8081 or configure this application to listen on another port.
+
+2026-06-11 17:07:49.296  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:07:49.303 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:07:49.335  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:07:49.336 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:09:29.885  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 17:09:29.885  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 17:09:29.886  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 图片文件名: a.jpg, 大小: 86675 bytes
+2026-06-11 17:09:29.905  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 86675 bytes
+2026-06-11 17:09:29.906  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 17:09:29.906  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 86675 bytes
+2026-06-11 17:09:29.906  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 17:09:30.538  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 17:09:30.539  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064998445989565666
+}
+2026-06-11 17:09:30.540  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 17:09:30.542  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064998445989565666
+}
+2026-06-11 17:09:30.543  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 粤A88888
+2026-06-11 17:09:30.543  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 赣S1RLD8
+2026-06-11 17:09:30.543  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 粤A88888
+2026-06-11 17:09:30.545  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 粤A88888
+2026-06-11 17:09:30.571  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_b898aac8-4df3-46c4-a210-842ad9252be6.png
+2026-06-11 17:09:30.572  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 粤A88888
+2026-06-11 17:09:30.592 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 17:09:30.601 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 17:09:30.605  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: b898aac8-4df3-46c4-a210-842ad9252be6
+2026-06-11 17:09:30.606  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 粤A88888
+2026-06-11 17:09:30.613  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:09:30.613 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:09:30.622  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:09:30.623 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:09:56.661  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:09:56.662 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:09:56.672  INFO 6736 --- [http-nio-8081-exec-2] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:09:56.672 DEBUG 6736 --- [http-nio-8081-exec-2] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:10:21.237  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:10:21.237 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:10:23.362  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:10:23.364 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:10:26.217  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:10:26.217 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:10:26.243  INFO 6736 --- [http-nio-8081-exec-7] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:10:26.244 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:10:40.378  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 17:10:40.378  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 17:10:40.379  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 图片文件名: c.webp, 大小: 83820 bytes
+2026-06-11 17:10:40.395  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 83820 bytes
+2026-06-11 17:10:40.396  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 17:10:40.396  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 83820 bytes
+2026-06-11 17:10:40.396  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 17:10:40.910  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 17:10:40.910  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "鲁V8888C",
+    "vertexes_location": [
+      {
+        "x": 410,
+        "y": 750
+      },
+      {
+        "x": 567,
+        "y": 736
+      },
+      {
+        "x": 570,
+        "y": 781
+      },
+      {
+        "x": 414,
+        "y": 796
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999997616,
+      0.9999982119,
+      1,
+      1,
+      0.9999998808,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064998740722129569
+}
+2026-06-11 17:10:40.910  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 17:10:40.910  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "鲁V8888C",
+    "vertexes_location": [
+      {
+        "x": 410,
+        "y": 750
+      },
+      {
+        "x": 567,
+        "y": 736
+      },
+      {
+        "x": 570,
+        "y": 781
+      },
+      {
+        "x": 414,
+        "y": 796
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999997616,
+      0.9999982119,
+      1,
+      1,
+      0.9999998808,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064998740722129569
+}
+2026-06-11 17:10:40.912  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 鲁V8888C
+2026-06-11 17:10:40.912  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 宁WWYD0X
+2026-06-11 17:10:40.912  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 鲁V8888C
+2026-06-11 17:10:40.912  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 鲁V8888C
+2026-06-11 17:10:40.924  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_43ef41d0-6cb5-498c-a1aa-99ad8b4bc670.png
+2026-06-11 17:10:40.924  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 鲁V8888C
+2026-06-11 17:10:40.925 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 17:10:40.926 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 17:10:40.927  INFO 6736 --- [http-nio-8081-exec-8] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: 43ef41d0-6cb5-498c-a1aa-99ad8b4bc670
+2026-06-11 17:10:40.928  INFO 6736 --- [http-nio-8081-exec-8] o.example.service.impl.EmailServiceImpl  : 开始发送邮件通知，收件人: aa15975108823@qq.com, 车牌号: 鲁V8888C
+2026-06-11 17:10:42.191  INFO 6736 --- [http-nio-8081-exec-8] o.example.service.impl.EmailServiceImpl  : 邮件通知发送成功
+2026-06-11 17:10:42.191  INFO 6736 --- [http-nio-8081-exec-8] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 鲁V8888C
+2026-06-11 17:10:42.197  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:10:42.198 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:10:42.204  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:10:42.205 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:11:02.528  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 17:11:02.529  INFO 6736 --- [http-nio-8081-exec-1] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 17:11:02.530  INFO 6736 --- [http-nio-8081-exec-1] o.e.service.impl.VehicleServiceImpl      : 图片文件名: d.webp, 大小: 35114 bytes
+2026-06-11 17:11:02.552  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 35114 bytes
+2026-06-11 17:11:02.553  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 17:11:02.553  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 35114 bytes
+2026-06-11 17:11:02.553  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 17:11:02.888  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 17:11:02.905  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "苏L37666",
+    "vertexes_location": [
+      {
+        "x": 307,
+        "y": 519
+      },
+      {
+        "x": 521,
+        "y": 513
+      },
+      {
+        "x": 522,
+        "y": 571
+      },
+      {
+        "x": 310,
+        "y": 577
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      0.9999995232,
+      0.9999989271,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064998833157575527
+}
+2026-06-11 17:11:02.906  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 17:11:02.906  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "苏L37666",
+    "vertexes_location": [
+      {
+        "x": 307,
+        "y": 519
+      },
+      {
+        "x": 521,
+        "y": 513
+      },
+      {
+        "x": 522,
+        "y": 571
+      },
+      {
+        "x": 310,
+        "y": 577
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      0.9999995232,
+      0.9999989271,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064998833157575527
+}
+2026-06-11 17:11:02.906  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 苏L37666
+2026-06-11 17:11:02.906  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 琼J7CBGX
+2026-06-11 17:11:02.908  INFO 6736 --- [http-nio-8081-exec-1] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 苏L37666
+2026-06-11 17:11:02.908  INFO 6736 --- [http-nio-8081-exec-1] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 苏L37666
+2026-06-11 17:11:02.918  INFO 6736 --- [http-nio-8081-exec-1] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_f63b535e-3993-411b-87c3-95941dc62c9e.png
+2026-06-11 17:11:02.918  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 苏L37666
+2026-06-11 17:11:02.919 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 17:11:02.920 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 17:11:02.921  INFO 6736 --- [http-nio-8081-exec-1] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: f63b535e-3993-411b-87c3-95941dc62c9e
+2026-06-11 17:11:02.922  INFO 6736 --- [http-nio-8081-exec-1] o.example.service.impl.EmailServiceImpl  : 开始发送邮件通知，收件人: aa15975108823@qq.com, 车牌号: 苏L37666
+2026-06-11 17:11:03.928  INFO 6736 --- [http-nio-8081-exec-1] o.example.service.impl.EmailServiceImpl  : 邮件通知发送成功
+2026-06-11 17:11:03.929  INFO 6736 --- [http-nio-8081-exec-1] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 苏L37666
+2026-06-11 17:11:03.937  INFO 6736 --- [http-nio-8081-exec-2] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:11:03.937 DEBUG 6736 --- [http-nio-8081-exec-2] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:11:03.959  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:11:03.960 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:11:28.791  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:11:28.792 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:11:38.192  INFO 6736 --- [http-nio-8081-exec-6] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:11:38.195 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:11:42.221  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:11:42.222 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:11:42.237  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:11:42.237 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:12:54.130  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:12:54.132 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:12:55.588  INFO 6736 --- [http-nio-8081-exec-5] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:12:55.589 DEBUG 6736 --- [http-nio-8081-exec-5] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:12:58.289  INFO 6736 --- [http-nio-8081-exec-4] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:12:58.290 DEBUG 6736 --- [http-nio-8081-exec-4] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:12:58.298  INFO 6736 --- [http-nio-8081-exec-7] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:12:58.299 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:13:39.061  INFO 6736 --- [http-nio-8081-exec-6] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 17:13:39.061  INFO 6736 --- [http-nio-8081-exec-6] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 17:13:39.061  INFO 6736 --- [http-nio-8081-exec-6] o.e.service.impl.VehicleServiceImpl      : 图片文件名: a.jpg, 大小: 86675 bytes
+2026-06-11 17:13:39.077  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 86675 bytes
+2026-06-11 17:13:39.077  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 17:13:39.077  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 86675 bytes
+2026-06-11 17:13:39.077  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 17:13:39.405  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 17:13:39.405  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064999489851725999
+}
+2026-06-11 17:13:39.405  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 17:13:39.406  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "粤A88888",
+    "vertexes_location": [
+      {
+        "x": 298,
+        "y": 760
+      },
+      {
+        "x": 517,
+        "y": 758
+      },
+      {
+        "x": 518,
+        "y": 819
+      },
+      {
+        "x": 299,
+        "y": 822
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.9999995232,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "log_id": 2064999489851725999
+}
+2026-06-11 17:13:39.406  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 粤A88888
+2026-06-11 17:13:39.406  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 赣LR75A2
+2026-06-11 17:13:39.406  INFO 6736 --- [http-nio-8081-exec-6] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 粤A88888
+2026-06-11 17:13:39.406  INFO 6736 --- [http-nio-8081-exec-6] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 粤A88888
+2026-06-11 17:13:39.416  INFO 6736 --- [http-nio-8081-exec-6] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_8dbd76b7-bc55-4cb7-9631-25af25e46091.png
+2026-06-11 17:13:39.416  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 粤A88888
+2026-06-11 17:13:39.430 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 17:13:39.433 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 17:13:39.433  INFO 6736 --- [http-nio-8081-exec-6] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: 8dbd76b7-bc55-4cb7-9631-25af25e46091
+2026-06-11 17:13:39.433  INFO 6736 --- [http-nio-8081-exec-6] o.example.service.impl.EmailServiceImpl  : 开始发送邮件通知，收件人: aa15975108823@qq.com, 车牌号: 粤A88888
+2026-06-11 17:13:40.272  INFO 6736 --- [http-nio-8081-exec-6] o.example.service.impl.EmailServiceImpl  : 邮件通知发送成功
+2026-06-11 17:13:40.272  INFO 6736 --- [http-nio-8081-exec-6] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 粤A88888
+2026-06-11 17:13:40.280  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:13:40.281 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:13:40.286  INFO 6736 --- [http-nio-8081-exec-9] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:13:40.287 DEBUG 6736 --- [http-nio-8081-exec-9] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:14:05.811  INFO 6736 --- [http-nio-8081-exec-10] o.example.controller.VehicleController   : 收到车辆图片上传入场请求
+2026-06-11 17:14:05.811  INFO 6736 --- [http-nio-8081-exec-10] o.e.service.impl.VehicleServiceImpl      : 开始处理车辆图片上传识别请求
+2026-06-11 17:14:05.811  INFO 6736 --- [http-nio-8081-exec-10] o.e.service.impl.VehicleServiceImpl      : 图片文件名: b.png, 大小: 802601 bytes
+2026-06-11 17:14:05.845  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : 开始识别车牌，图片字节长度: 802601 bytes
+2026-06-11 17:14:05.845  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : === 开始调用百度OCR API ===
+2026-06-11 17:14:05.845  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : 图片大小: 802601 bytes
+2026-06-11 17:14:05.845  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : 调用 plateLicense 方法...
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应开始 ===
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : {
+  "words_result": {
+    "number": "陕K9R999",
+    "vertexes_location": [
+      {
+        "x": 428,
+        "y": 524
+      },
+      {
+        "x": 559,
+        "y": 518
+      },
+      {
+        "x": 560,
+        "y": 560
+      },
+      {
+        "x": 430,
+        "y": 567
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.99999547,
+      0.9999997616,
+      0.9999997616,
+      0.9999985695,
+      0.9999995232,
+      0.9999995232,
+      0.9999995232
+    ]
+  },
+  "log_id": 2064999604168104482
+}
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : === 百度OCR API响应结束 ===
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : OCR结果JSON: {
+  "words_result": {
+    "number": "陕K9R999",
+    "vertexes_location": [
+      {
+        "x": 428,
+        "y": 524
+      },
+      {
+        "x": 559,
+        "y": 518
+      },
+      {
+        "x": 560,
+        "y": 560
+      },
+      {
+        "x": 430,
+        "y": 567
+      }
+    ],
+    "color": "blue",
+    "probability": [
+      0.99999547,
+      0.9999997616,
+      0.9999997616,
+      0.9999985695,
+      0.9999995232,
+      0.9999995232,
+      0.9999995232
+    ]
+  },
+  "log_id": 2064999604168104482
+}
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : 百度OCR识别车牌成功: 陕K9R999
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.PlateRecognitionServiceImpl   : 生成模拟车牌: 贵KKJ9X4
+2026-06-11 17:14:06.706  INFO 6736 --- [http-nio-8081-exec-10] o.e.service.impl.VehicleServiceImpl      : 图片识别车牌号: 陕K9R999
+2026-06-11 17:14:06.708  INFO 6736 --- [http-nio-8081-exec-10] o.e.service.impl.QRCodeServiceImpl       : 开始生成二维码，车牌号: 陕K9R999
+2026-06-11 17:14:06.715  INFO 6736 --- [http-nio-8081-exec-10] o.e.service.impl.QRCodeServiceImpl       : 二维码生成成功，路径: data/qrcodes\qrcode_4f0ebd20-1bfc-446a-aa59-27694e8122aa.png
+2026-06-11 17:14:06.716  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.RecordStorageServiceImpl      : 开始保存车辆记录: 陕K9R999
+2026-06-11 17:14:06.717 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_0_,
+        vehiclerec0_.status as status5_0_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    where
+        vehiclerec0_.id=?
+2026-06-11 17:14:06.717 DEBUG 6736 --- [http-nio-8081-exec-10] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicle_records
+        (entry_time, plate_number, qr_code_path, status, id) 
+    values
+        (?, ?, ?, ?, ?)
+2026-06-11 17:14:06.718  INFO 6736 --- [http-nio-8081-exec-10] o.e.s.impl.RecordStorageServiceImpl      : 车辆记录保存成功，记录ID: 4f0ebd20-1bfc-446a-aa59-27694e8122aa
+2026-06-11 17:14:06.718  INFO 6736 --- [http-nio-8081-exec-10] o.example.service.impl.EmailServiceImpl  : 开始发送邮件通知，收件人: aa15975108823@qq.com, 车牌号: 陕K9R999
+2026-06-11 17:14:07.745  INFO 6736 --- [http-nio-8081-exec-10] o.example.service.impl.EmailServiceImpl  : 邮件通知发送成功
+2026-06-11 17:14:07.746  INFO 6736 --- [http-nio-8081-exec-10] o.e.service.impl.VehicleServiceImpl      : 车辆入场处理完成，车牌号: 陕K9R999
+2026-06-11 17:14:07.772  INFO 6736 --- [http-nio-8081-exec-1] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:14:07.774 DEBUG 6736 --- [http-nio-8081-exec-1] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:14:07.783  INFO 6736 --- [http-nio-8081-exec-2] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:14:07.784 DEBUG 6736 --- [http-nio-8081-exec-2] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:14:23.378  INFO 6736 --- [http-nio-8081-exec-3] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:14:23.378 DEBUG 6736 --- [http-nio-8081-exec-3] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:14:31.499  INFO 6736 --- [http-nio-8081-exec-7] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:14:31.500 DEBUG 6736 --- [http-nio-8081-exec-7] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:14:36.793  INFO 6736 --- [http-nio-8081-exec-6] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:14:36.793 DEBUG 6736 --- [http-nio-8081-exec-6] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 17:14:36.799  INFO 6736 --- [http-nio-8081-exec-8] o.example.controller.VehicleController   : 获取所有车辆记录
+2026-06-11 17:14:36.800 DEBUG 6736 --- [http-nio-8081-exec-8] org.hibernate.SQL                        : 
+    select
+        vehiclerec0_.id as id1_0_,
+        vehiclerec0_.entry_time as entry_ti2_0_,
+        vehiclerec0_.plate_number as plate_nu3_0_,
+        vehiclerec0_.qr_code_path as qr_code_4_0_,
+        vehiclerec0_.status as status5_0_ 
+    from
+        vehicle_records vehiclerec0_ 
+    order by
+        vehiclerec0_.entry_time desc
+2026-06-11 18:09:13.422  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=54s581ms420?s300ns).
+2026-06-11 19:33:47.661  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m3s409ms993?s300ns).
+2026-06-11 20:16:52.441  WARN 6736 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m4s180ms995?s700ns).

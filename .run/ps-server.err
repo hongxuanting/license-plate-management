@@ -1,0 +1,21 @@
+使用“0”个参数调用“.ctor”时发生异常:“此平台上不支持操作。”
+所在位置 D:\code\javazonghe\.run\static-server.ps1:6 字符: 1
++ $listener = [System.Net.HttpListener]::new()
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : PlatformNotSupportedException
+ 
+不能对 Null 值表达式调用方法。
+所在位置 D:\code\javazonghe\.run\static-server.ps1:7 字符: 1
++ $listener.Prefixes.Add($Prefix)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []，RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+不能对 Null 值表达式调用方法。
+所在位置 D:\code\javazonghe\.run\static-server.ps1:8 字符: 1
++ $listener.Start()
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []，RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
